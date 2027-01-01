@@ -132,8 +132,9 @@ who would actually use them.
 - Can an auditor verify one supplier payment, then reconcile a full month of activity and
   catch a missing payment without seeing unrelated wallets?
 
-Neither trial has run. Our [institutional discussion draft](https://github.com/XEQMLabs/whitepaper/pull/14)
-describes how we would test them. If you work in audit, compliance or financial
+Neither trial has run. Our [Public Discussion Draft v0.3](https://github.com/XEQMLabs/whitepaper/blob/main/exiom-for-financial-institutions-and-regulated-businesses.md)
+describes how we would test them. You can also [read the PDF](https://github.com/XEQMLabs/whitepaper/blob/main/EXIOM-Financial-Institutions-Draft-v0.3.pdf).
+If you work in audit, compliance or financial
 operations, we would like to hear what evidence you would need before accepting either
 result. Please use a hypothetical example and keep customer information private.
 
