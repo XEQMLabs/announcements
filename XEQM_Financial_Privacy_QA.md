@@ -9,10 +9,10 @@ what we still have to prove.
 
 ## 1. How would a regulated company use EXIOM?
 
-We see two practical uses. A financial institution could use the EXIOM Oracle to check
-whether a customer meets a particular requirement while keeping sensitive documents private.
-Where local rules permit it, a business could also use XEQM for confidential payments and
-account for those payments in its books.
+We want to test two uses. A fund could use EXIOM to check a provider's signed conclusion
+about an applicant while the provider keeps the financial documents private. Where local
+rules permit it, a business could also use XEQM for confidential payments and account for
+those payments in its books.
 
 A company might need one of these services without ever needing the other.
 
@@ -33,19 +33,27 @@ The XEQM wallet already supports view keys. A view key lets someone see incoming
 without giving them the power to spend. On its own, it gives an auditor an incomplete
 picture of outgoing payments.
 
-Selective disclosure means sharing just the evidence needed for a particular review. If an
-auditor asks about one invoice, the wallet can already produce a proof for that payment.
-For a broader review, we are exploring reports limited to a particular business account or
-reporting period. We are still working out how to control that access.
+Selective disclosure means sharing just the evidence needed for a particular review. For
+one invoice, the wallet can already produce a proof of receipt. A view key could reveal
+unrelated receipts. For a broader review, we are exploring reports limited to a business
+account or reporting period.
+
+There is a similar choice when checking an investor. The credential service stores the
+values it receives at issuance, even if the recipient sees only one field. We would keep
+bank statements with the provider and send EXIOM only the conclusion and the details
+needed to check it.
 
 ## 4. What stops a company from leaving payments out of a report?
 
-A proof can establish that a payment happened. Ten valid payment proofs cannot tell an
+A proof can show that a particular address received an amount. The auditor still needs to
+establish who funded it and which invoice it settled. Ten valid proofs cannot tell an
 auditor whether there was an eleventh payment.
 
 For a full audit, the first step would be to establish which accounts belong in the review.
 The auditor could then compare incoming and outgoing transfers with the company's books,
-check opening and closing balances, and investigate discrepancies.
+check opening and closing balances, and investigate discrepancies. If the company leaves
+out both a 75 XEQM payment and a 75 XEQM receipt, the balance still agrees. Independent
+records can reveal what is missing.
 
 We are also considering a way to detect changes to records after the books close. That
 would help an auditor spot a later edit. It would still take reconciliation to discover a
@@ -56,21 +64,27 @@ payment missing from the original records.
 No. The design we are exploring has no network-wide viewing key. If you supply parts to
 the manufacturer, its records may identify you and the payment it made to you. Disclosing
 that payment would give the reviewer no access to your unrelated transactions or the
-balance of your wallet.
+balance of your wallet. Repeated addresses or payment dates could still reveal a business
+relationship, so the company should share only the details required for the review.
 
 ## 6. What would the EXIOM Oracle do for a financial institution?
 
-The [EXIOM Oracle](https://github.com/XEQMLabs/whitepaper#10-exiom-oracle) already signs
-eligibility results, such as whether an address qualifies under a jurisdiction rule.
-Here is one way we could extend that work.
+In the jurisdiction example, the [EXIOM Oracle](https://github.com/XEQMLabs/whitepaper#10-exiom-oracle)
+committee signs a shared list of permitted jurisdictions and its version. An approved
+integrator supplies an address and a jurisdiction. The platform checks the jurisdiction
+against the list and signs a claim for the address. Neither signature proves where the
+person lives or whether they qualify to invest.
 
-Imagine a fund that can accept only investors who meet certain qualifications. An approved
-provider reviews an investor's documents. The fund's application needs to know which
-eligibility check the investor passed, who verified it and when the result expires.
+In our proposed fund trial, an authorized provider would review the investor's documents.
+The fund would check the provider's signed conclusion and decide whether to admit the
+investor. We would test separately whether a committee signature adds anything useful for
+that particular decision.
 
-The Oracle could provide a signed confirmation of that result. The investor's bank
-statements could stay off the public blockchain. The fund would still decide whether to
-admit the investor and remain responsible for its own checks.
+Suppose the provider withdraws its confirmation the next day, but the notice goes missing.
+The original signature could still check out. An auditor could compare the fund's records
+with a separate list of corrections the provider issued to that fund. Other clients'
+records would stay private. Without reliable records, the auditor would have to explain
+which period could not be checked.
 
 ## 7. What do exchange delistings and tighter regulation mean for XEQM?
 
@@ -88,7 +102,7 @@ The details matter for each institution.
   risk because transaction histories are difficult to establish.
 - [Dubai's VARA](https://rulebooks.vara.ae/rulebook/c-prohibited-virtual-assets) prohibits
   the issuance of anonymity-enhanced cryptocurrencies and related virtual asset activities
-  within its jurisdiction.
+  within its jurisdiction, which excludes the Dubai International Financial Centre.
 - From July 10, 2027, [EU rules](https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng)
   prohibit covered institutions from keeping accounts that allow holders to remain anonymous
   or make transactions harder to trace, including through anonymity-enhancing coins.
@@ -104,19 +118,22 @@ eligibility confirmation in its application and continue to receive subscription
 redemptions through its bank. Its customers would have no need to convert their investment
 money into XEQM for that check.
 
-How a firm accesses and pays for an Oracle service is a separate question from how it
-moves its customers' money.
+The platform's model allows free development and uses XEQM for production access. In our
+example, the fund administrator would pay for access. The parties still need to agree on
+terms and establish who would acquire and hold XEQM.
 
 ## 9. How important is institutional adoption to XEQM Labs?
 
 It is a priority for us. We would like to start by testing two things with the people
 who would actually use them.
 
-- Can a fund verify an investor's eligibility without publishing their financial documents?
+- Can a fund spot a missing correction faster than it can with its existing process,
+  without sharing more of the applicant's financial information?
 - Can an auditor verify one supplier payment, then reconcile a full month of activity and
   catch a missing payment without seeing unrelated wallets?
 
-These institutional workflows are proposals. If you work in audit, compliance or financial
+Neither trial has run. Our [institutional discussion draft](https://github.com/XEQMLabs/whitepaper/pull/14)
+describes how we would test them. If you work in audit, compliance or financial
 operations, we would like to hear what evidence you would need before accepting either
 result. Please use a hypothetical example and keep customer information private.
 
